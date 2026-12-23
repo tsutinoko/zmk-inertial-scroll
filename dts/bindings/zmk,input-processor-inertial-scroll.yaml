@@ -1,0 +1,29 @@
+description: Inertial (momentum) scroll input processor
+
+compatible: "zmk,input-processor-inertial-scroll"
+
+include: ip_zero_param.yaml
+
+properties:
+  tick-ms:
+    type: int
+    default: 16
+    description: Interval in ms between sampling / inertia output steps.
+  idle-ticks:
+    type: int
+    default: 3
+    description: Number of ticks without scroll input before inertia starts (1-7).
+  decay-percent:
+    type: int
+    default: 92
+    description: Velocity kept per tick during inertia (0-99). Higher = longer glide.
+  start-threshold:
+    type: int
+    default: 400
+    description: >
+      Minimum scroll velocity (milli-units per tick) required to start inertia.
+      1000 = one scroll unit per tick. Lower it if inertia rarely starts.
+  stop-threshold:
+    type: int
+    default: 100
+    description: Inertia stops when velocity (milli-units per tick) falls below this.

@@ -1,0 +1,3 @@
+zephyr_library()
+zephyr_library_sources_ifdef(CONFIG_ZMK_INPUT_PROCESSOR_INERTIAL_SCROLL src/input_processor_inertial_scroll.c)
+zephyr_library_sources_ifdef(CONFIG_ZMK_BEHAVIOR_INERTIAL_WHEEL src/behavior_inertial_wheel.c)

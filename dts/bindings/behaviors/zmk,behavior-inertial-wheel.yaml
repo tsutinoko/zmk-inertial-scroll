@@ -1,0 +1,19 @@
+description: >
+  Emits one wheel input event on the given input device, so that the event goes
+  through that device's input listener and its input processors (e.g. the
+  inertial scroll processor). Meant to be used as a binding of a sensor-rotate
+  behavior, to give a rotary encoder inertial scrolling.
+
+compatible: "zmk,behavior-inertial-wheel"
+
+include: one_param.yaml
+
+properties:
+  input-device-name:
+    type: string
+    required: true
+    description: >
+      Device name of the input device whose listener should receive the wheel events,
+      e.g. "trackball@0". It is a plain string (not a phandle) on purpose: a phandle would
+      force this behavior to initialize after the input device, which conflicts with
+      sensor-rotate's init order.

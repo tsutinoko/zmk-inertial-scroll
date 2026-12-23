@@ -1,0 +1,9 @@
+config ZMK_INPUT_PROCESSOR_INERTIAL_SCROLL
+    bool "Inertial (momentum) scroll input processor"
+    default y
+    depends on DT_HAS_ZMK_INPUT_PROCESSOR_INERTIAL_SCROLL_ENABLED
+
+config ZMK_BEHAVIOR_INERTIAL_WHEEL
+    bool "Behavior that emits wheel input events (for encoders)"
+    default y
+    depends on DT_HAS_ZMK_BEHAVIOR_INERTIAL_WHEEL_ENABLED
