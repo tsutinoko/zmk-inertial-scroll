@@ -12,7 +12,7 @@ properties:
   idle-ticks:
     type: int
     default: 3
-    description: Number of ticks without scroll input before inertia starts (1-7).
+    description: Number of ticks without scroll input before inertia starts (1-15).
   decay-percent:
     type: int
     default: 92
@@ -27,3 +27,34 @@ properties:
     type: int
     default: 100
     description: Inertia stops when velocity (milli-units per tick) falls below this.
+  scale:
+    type: int
+    default: 1
+    description: >
+      Multiplier applied to scroll values on their way out, for hosts/builds that use
+      high-resolution scrolling (CONFIG_ZMK_POINTING_SMOOTH_SCROLLING). Use 16 there:
+      one input unit (one notch) then becomes 16 output units. Thresholds and decay
+      keep working in input units, so they need no retuning.
+  decay-permille:
+    type: int
+    default: 0
+    description: >
+      Finer version of decay-percent, out of 1000 (e.g. 980 = keep 98% per tick).
+      0 means "use decay-percent". Useful for long glides, where 98% and 99% differ a lot.
+  tail-threshold:
+    type: int
+    default: 0
+    description: >
+      Speed (milli-units per tick) below which tail-decay-permille is used instead of the
+      normal decay. 0 disables the separate tail curve.
+  tail-decay-permille:
+    type: int
+    default: 0
+    description: Decay (out of 1000 per tick) used below tail-threshold. 0 = same as the normal decay.
+  friction:
+    type: int
+    default: 0
+    description: >
+      Constant deceleration subtracted from the speed every tick (milli-units per tick),
+      on top of the multiplicative decay. Makes small flicks stop sooner while big ones
+      are barely affected. 0 disables it.
